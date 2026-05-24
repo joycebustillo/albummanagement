@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ album.title }}</title>
+    <style>
+        :root { --primary: #8b5e3c; --bg: #fbf7f3; --card-bg: #ffffff; --text: #3b2f2a; --muted: #7a6b63; --border: #e7ded7; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { margin-bottom: 1.5rem; }
+        .grid { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+        .card { width: 300px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgba(15,76,129,0.08); }
+        .img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 1rem; }
+        .card-body h3 { margin: 0 0 0.5rem 0; color: var(--primary); }
+        .card-body p { margin: 0; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                <div>
+                    <a href="{% url 'photo_list' %}" style="color: var(--primary); text-decoration: none;">&larr; Back to Library</a>
+                    <h1>{{ album.title }}</h1>
+                    <p style="color: var(--muted);">{{ album.description }}</p>
+                    <p style="color: var(--muted);">{{ album.photos.count }} books · curated by {{ album.owner.username }}</p>
+                </div>
+                <div style="text-align:right;">
+                    {% if user.is_authenticated %}
+                        Hello {{ user.username }} • <a href="{% url 'logout' %}">Log out</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Log in</a> • <a href="{% url 'signup' %}">Sign up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="grid">
+            {% for photo in photos %}
+                <div class="card">
+                    <img src="{{ photo.image.url }}" alt="{{ photo.title }}" class="img">
+                    <div class="card-body">
+                        <h3>{{ photo.title }}</h3>
+                        <p>{{ photo.description|truncatewords:15 }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="card" style="padding: 1.5rem;">
+                    <p style="color: var(--muted);">No photos in this album yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

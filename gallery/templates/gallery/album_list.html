@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections</title>
+    <style>
+        :root { --primary: #8b5e3c; --bg: #fbf7f3; --card-bg: #ffffff; --text: #3b2f2a; --muted: #7a6b63; --border: #e7ded7; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { margin-bottom: 2rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; text-decoration: none; color: inherit; display: block; }
+        .card:hover { border-color: var(--primary); }
+        .btn-link { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                <div>
+                    <h1>Collections</h1>
+                    <p style="color: var(--muted);">Manage your collections and select one to view its books.</p>
+                </div>
+                <div style="text-align:right;">
+                    {% if user.is_authenticated %}
+                        Hello {{ user.username }} • <a href="{% url 'logout' %}">Log out</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Log in</a> • <a href="{% url 'signup' %}">Sign up</a>
+                    {% endif %}
+                </div>
+            </div>
+            <a class="btn-link" href="{% url 'album_add' %}">Create a new collection</a>
+        </div>
+
+        {% if albums %}
+            {% for album in albums %}
+                <a class="card" href="{% url 'album_detail' album.pk %}">
+                    <h2>{{ album.title }}</h2>
+                    <p style="color: var(--muted);">{{ album.description|truncatewords:20 }}</p>
+                    <small style="color: var(--muted);">{{ album.photos.count }} books &middot; curated by {{ album.owner.username }}</small>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p style="color: var(--muted);">No albums available yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

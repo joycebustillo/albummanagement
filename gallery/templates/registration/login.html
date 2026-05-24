@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in to Library</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fbf7f3; color: #3b2f2a; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:2rem 0; }
+        .card { background: white; padding: 2.5rem; border-radius: 14px; border: 1px solid #e7ded7; box-shadow: 0 12px 32px rgba(139, 94, 60, 0.08); width: 100%; max-width: 420px; }
+        .card h2 { color: #8b5e3c; margin: 0 0 0.5rem 0; font-size: 1.75rem; }
+        .subtitle { color: #7a6b63; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        label { display: block; color: #3b2f2a; font-weight: 500; margin-top: 1rem; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        label:first-of-type { margin-top: 0; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 0.8rem 0.85rem; margin-bottom: 0.8rem; border: 1px solid #e7ded7; border-radius: 8px; background: #fafaf7; color: #3b2f2a; font-size: 0.95rem; }
+        input[type="text"]:focus, input[type="password"]:focus { outline: none; border-color: #8b5e3c; background: #fffcf8; }
+        .btn { background: #8b5e3c; color: white; padding: 0.9rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1rem; font-weight: 600; transition: background 0.2s ease; margin-top: 1.5rem; }
+        .btn:hover { background: #6d4930; }
+        .error { background: #fdeaea; color: #b03a2e; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid #f5c6c6; }
+        .links { text-align: center; margin-top: 1.5rem; font-size: 0.95rem; }
+        .links a { color: #8b5e3c; text-decoration: none; font-weight: 500; }
+        .links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Log in</h2>
+        <p class="subtitle">Access your library collections</p>
+        
+        {% if form.errors %}
+            <div class="error">
+                Invalid username or password. Please try again.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <label for="id_username">Username</label>
+            {{ form.username }}
+
+            <label for="id_password">Password</label>
+            {{ form.password }}
+
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn" type="submit">Log in</button>
+        </form>
+
+        <div class="links">
+            Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+        </div>
+    </div>
+</body>
+</html>
